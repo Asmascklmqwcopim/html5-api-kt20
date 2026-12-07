@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>html5</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main>
+    <div class="toolbar">
+      <nav aria-label="Разделы">
+        <a href="#canvas" data-view="canvas">Canvas</a>
+        <a href="#worker" data-view="worker">Web Worker</a>
+      </nav>
+      <div class="controls">
+        <button id="back" type="button" disabled>Назад</button>
+        <button id="forward" type="button" disabled>Вперёд</button>
+      </div>
+    </div>
+
+    <section id="canvas">
+      <h2>Canvas</h2>
+      <p id="canvas-error" role="alert" hidden>Браузер не смог открыть холсты.</p>
+      <div id="canvas-tools" class="controls">
+        <label>Цвет <input type="color" id="color" value="#274d79"></label>
+        <label>Толщина <input type="range" id="width" min="1" max="20" value="5"></label>
+        <button id="clear" type="button">Очистить рисунок</button>
+      </div>
+      <div id="canvases" class="canvases">
+        <div>
+          <h3>Рисование</h3>
+          <p>Проведите по холсту мышью.</p>
+          <canvas id="drawing" width="800" height="400" aria-label="Холст для рисования"></canvas>
+        </div>
+        <div>
+          <h3>Анимация</h3>
+          <p>Нажмите на холст, чтобы задать цель для круга.</p>
+          <canvas id="motion" width="800" height="400" aria-label="Холст с анимацией"></canvas>
+          <button id="toggle-motion" type="button">Приостановить анимацию</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="worker" hidden>
+      <h2>Web Worker</h2>
+      <p>Приложение считает количество и сумму простых чисел до выбранного числа включительно.</p>
+      <form id="worker-form" novalidate>
+        <label for="limit">Верхняя граница от 2 до 20 000 000</label>
+        <div class="controls">
+          <input type="text" inputmode="numeric" id="limit" value="1000000" aria-describedby="result">
+          <button id="calculate" type="submit">Вычислить</button>
+          <button id="cancel" type="button" disabled>Отменить</button>
+        </div>
+      </form>
+      <progress id="progress" max="100" value="0" aria-label="Ход вычисления" hidden></progress>
+      <output id="result" aria-live="polite"></output>
+    </section>
+
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>
